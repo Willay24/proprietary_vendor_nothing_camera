@@ -1,25 +1,23 @@
-# Copyright (C) 2022 Paranoid Android
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#      http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+PRODUCT_SOONG_NAMESPACES += \
+    vendor/nothing/camera
 
-# Flags
-TARGET_CAMERA_PACKAGE_NAME := com.nothing.device.package_name
+PRODUCT_PACKAGES += \
+    NTCamera \
+    libarcsoft_aiscenedetection \
+    libarcsoft_beautyshot \
+    libarcsoft_dark_vision_raw \
+    libarcsoft_low_light_hdr \
+    libarcsoft_mf_superresolution \
+    libarcsoft_portrait_distortion_correction \
+    libarcsoft_portrait_super_night_raw \
+    libarcsoft_super_night_raw \
+    libarcsoft_superportrait \
+    libarcsoft_watermark \
+    libcamxextension_night \
+    libmouth_mask_detection.arcsoft \
+    libencoderjpeg_jni
 
-# Properties
-PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    persist.vendor.camera.privapp.list=com.nothing.camera \
-    ro.com.google.lens.oem_camera_package=com.nothing.camera \
-    vendor.camera.aux.packagelist=com.nothing.camera
-
-# Camera
-$(call inherit-product, vendor/nothing/camera/camera-vendor.mk)
+PRODUCT_COPY_FILES += \
+    vendor/nothing/camera/proprietary/system/etc/permissions/NTCamera-google-permissions.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/NTCamera-google-permissions.xml \
+    vendor/nothing/camera/proprietary/system/etc/permissions/NTCamera-permissions.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/NTCamera-permissions.xml \
+    vendor/nothing/camera/proprietary/system/etc/sysconfig/nothing-hiddenapi-package-allowlist.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/nothing-hiddenapi-package-allowlist.xml
